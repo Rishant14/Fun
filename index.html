@@ -4,108 +4,157 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>For Janhvi</title>
+<title>AAeeeeeee Lakdiiiiiiiii</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#fff6ec;
-    --ink:#3b2a24;
-    --accent:#ff7a59;
-    --accent-dark:#d9573a;
-    --green:#5bb784;
-    --green-dark:#3f9467;
-    --sun:#ffc857;
+    --ink:#2b1d17;
+    --paper:#fffaf3;
+    --coral:#ff6b4a;
+    --sun:#ffcf4d;
+    --mint:#7fd1a3;
+    --bg:#ffd9c7;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
   body{
-    font-family:'Fredoka',system-ui,-apple-system,sans-serif;
-    background:
-      radial-gradient(circle at 15% 20%, #ffe9d6 0, transparent 40%),
-      radial-gradient(circle at 85% 80%, #fff0c7 0, transparent 45%),
-      var(--bg);
+    font-family:'Bricolage Grotesque',system-ui,-apple-system,sans-serif;
+    background:var(--bg);
     color:var(--ink);
     overflow:hidden;
+    transition:background-color .7s ease;
     -webkit-tap-highlight-color:transparent;
   }
+  /* soft paper grain */
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.09;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
 
-  .dots{position:fixed;top:22px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:5}
-  .dot{width:9px;height:9px;border-radius:50%;background:#efd6c6;transition:all .35s}
-  .dot.on{background:var(--accent);width:24px;border-radius:9px}
+  /* floating doodles */
+  .doodles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .doodle{position:absolute;opacity:.28;animation:drift linear infinite;user-select:none}
 
+  /* progress */
+  .dots{position:fixed;top:20px;left:0;right:0;display:flex;justify-content:center;gap:7px;z-index:6}
+  .dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);background:transparent;transition:all .35s}
+  .dot.on{background:var(--ink);width:26px;border-radius:10px}
+  .dot.done{background:var(--ink)}
+
+  /* pages */
   .page{
-    position:absolute;inset:0;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;padding:32px 24px;gap:18px;
+    position:absolute;inset:0;z-index:2;
+    display:flex;align-items:center;justify-content:center;
+    padding:90px 20px 40px;
     opacity:0;pointer-events:none;
-    transform:translateY(28px) scale(.97);
-    transition:opacity .5s ease, transform .5s ease;
+    transform:translateY(40px) rotate(-1.5deg) scale(.96);
+    transition:opacity .45s ease, transform .55s cubic-bezier(.34,1.4,.64,1);
   }
   .page.active{opacity:1;pointer-events:auto;transform:none}
-  .pic{font-size:96px;line-height:1;animation:wobble 2.6s ease-in-out infinite;user-select:none}
-  .pic img{width:190px;height:190px;object-fit:cover;border-radius:28px;border:6px solid #fff;box-shadow:0 10px 30px rgba(59,42,36,.15)}
-  h1{font-size:clamp(26px,7vw,44px);font-weight:700;line-height:1.12;max-width:620px}
-  .sub{font-size:clamp(16px,4.3vw,20px);opacity:.72;max-width:440px;line-height:1.4}
+
+  .card{
+    position:relative;width:100%;max-width:520px;
+    background:var(--paper);
+    border:3px solid var(--ink);border-radius:30px;
+    box-shadow:9px 9px 0 var(--ink);
+    padding:78px 28px 34px;
+    display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;
+  }
+  .sticker{
+    position:absolute;top:-62px;left:50%;
+    width:118px;height:118px;margin-left:-59px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--sun);border:3px solid var(--ink);border-radius:50%;
+    box-shadow:5px 5px 0 var(--ink);
+    font-size:60px;line-height:1;user-select:none;
+    animation:wobble 2.8s ease-in-out infinite;
+  }
+  .sticker img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+  .chip{
+    font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    border:2px solid var(--ink);border-radius:999px;padding:5px 12px;background:#fff;
+  }
+  h1{
+    font-size:clamp(30px,8vw,52px);font-weight:800;line-height:1.02;letter-spacing:-.02em;
+    overflow-wrap:anywhere;
+  }
+  h1 .word{white-space:nowrap;display:inline-block}
+  h1.wave{font-size:clamp(30px,9.4vw,58px)}
+  h1 .w{display:inline-block;animation:bounce 1.4s ease-in-out infinite}
+  .sub{font-size:clamp(16px,4.4vw,19px);opacity:.75;max-width:400px;line-height:1.4}
+  .note{font-family:'Caveat',cursive;font-size:clamp(40px,11vw,62px);font-weight:700;color:var(--coral);line-height:1;transform:rotate(-3deg)}
 
   .btn{
-    font:inherit;font-size:20px;font-weight:600;color:#fff;border:none;border-radius:999px;
-    padding:16px 36px;cursor:pointer;
-    transition:transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .1s, font-size .2s, padding .2s;
+    font:inherit;font-size:20px;font-weight:700;color:var(--ink);
+    border:3px solid var(--ink);border-radius:16px;
+    padding:15px 30px;cursor:pointer;
+    box-shadow:5px 5px 0 var(--ink);
+    transition:translate .3s cubic-bezier(.34,1.56,.64,1), rotate .3s, transform .08s, box-shadow .08s, font-size .2s, padding .2s;
   }
-  .go{background:var(--accent);box-shadow:0 6px 0 var(--accent-dark);margin-top:8px;animation:pulse 1.9s ease-in-out infinite}
-  .go:active{box-shadow:0 2px 0 var(--accent-dark)}
-  .yes{background:var(--green);box-shadow:0 6px 0 var(--green-dark)}
-  .no{background:#c9b3a6;box-shadow:0 6px 0 #a8917f}
-  .row{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:8px;min-height:90px}
-  .taunt{height:22px;font-size:15px;opacity:.6}
+  .btn:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--ink)}
+  .go{background:var(--coral);color:#fff;margin-top:6px}
+  .yes{background:var(--mint)}
+  .no{background:#eadfd6}
+  .row{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:6px;min-height:90px}
+  .taunt{height:22px;font-size:15px;font-weight:600;opacity:.6}
 
-  .bar{width:min(340px,80vw);height:18px;background:#f3dccd;border-radius:9px;overflow:hidden}
-  .fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--sun));border-radius:9px;transition:width .35s ease}
-  .pct{font-size:26px;font-weight:600}
+  .bar{width:100%;max-width:340px;height:26px;background:#fff;border:3px solid var(--ink);border-radius:13px;overflow:hidden}
+  .fill{height:100%;width:0;background:repeating-linear-gradient(45deg,var(--coral) 0 14px,#ff8a6e 14px 28px);transition:width .35s ease}
+  .pct{font-size:30px;font-weight:800}
 
-  .again{font:inherit;font-size:15px;background:none;border:none;color:var(--ink);opacity:.5;text-decoration:underline;cursor:pointer;margin-top:10px}
+  .mini{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:4px}
+  .mini-box{width:200px;height:200px;border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:#000;box-shadow:5px 5px 0 var(--ink);rotate:-2deg}
+  .mini-box iframe{width:100%;height:100%;border:0;display:block}
+  .mini-label{font-size:14px;font-weight:700;opacity:.7}
+  .again{font:inherit;font-size:15px;font-weight:600;background:none;border:none;color:var(--ink);opacity:.5;text-decoration:underline;cursor:pointer;margin-top:4px}
 
   /* video overlay */
   .stage{
     position:fixed;inset:0;z-index:10;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-    background:rgba(255,246,236,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    background:var(--bg);
     opacity:0;pointer-events:none;transition:opacity .35s;
     padding:20px;text-align:center;
   }
   .stage.show{opacity:1;pointer-events:auto}
-  .player-card{width:min(620px,94vw);background:#fff;padding:10px;border-radius:22px;box-shadow:0 14px 40px rgba(59,42,36,.18)}
+  .player-card{
+    width:min(640px,94vw);
+    background:#fff;padding:10px;border:3px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--ink);
+  }
   .ratio{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+  .player-card.v{width:auto}
+  .player-card.v .ratio{width:auto;height:min(68vh,620px);aspect-ratio:9/16}
   #yt{position:absolute;inset:0}
   #yt iframe{width:100%;height:100%;border:0;display:block}
-  .now{font-size:18px;font-weight:500}
-  .hint{font-size:15px;opacity:0;transition:opacity .3s;color:var(--accent-dark)}
+  .now{font-size:18px;font-weight:700}
+  .hint{font-size:15px;font-weight:600;opacity:0;transition:opacity .3s}
   .hint.show{opacity:1}
-  .skip{font:inherit;font-size:14px;background:none;border:none;opacity:.45;text-decoration:underline;cursor:pointer;color:var(--ink)}
-
+  .skip{font:inherit;font-size:14px;background:none;border:none;opacity:.5;text-decoration:underline;cursor:pointer;color:var(--ink)}
   .err{display:none;flex-direction:column;align-items:center;gap:10px;font-size:16px;max-width:460px}
   .err.show{display:flex}
-  .err a{color:var(--accent-dark);font-weight:600}
-  .banner{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;background:#fff;border:2px solid var(--accent);border-radius:14px;padding:12px 16px;font-size:15px;text-align:center;box-shadow:0 8px 24px rgba(59,42,36,.15)}
+  .err a{color:var(--ink);font-weight:700}
+  .banner{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:12px 16px;font-size:15px;text-align:center;box-shadow:5px 5px 0 var(--ink)}
 
-  .heart{position:fixed;bottom:-40px;font-size:26px;pointer-events:none;animation:floatUp linear forwards;z-index:1}
+  .heart{position:fixed;bottom:-50px;pointer-events:none;animation:floatUp linear forwards;z-index:3}
 
-  @keyframes wobble{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) scale(1.05)}}
-  @keyframes pulse{0%,100%{scale:1}50%{scale:1.06}}
-  @keyframes floatUp{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
-  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  @keyframes wobble{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.06)}}
+  @keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-12px)}}
+  @keyframes drift{from{transform:translateY(0) rotate(0)}to{transform:translateY(-120vh) rotate(40deg)}}
+  @keyframes floatUp{to{transform:translateY(-118vh) rotate(25deg);opacity:0}}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 </style>
 </head>
 <body>
 
+<div class="doodles" id="doodles"></div>
 <div class="dots" id="dots"></div>
 <main id="pages"></main>
 
 <div class="stage" id="stage">
-  <div class="player-card"><div class="ratio"><div id="yt"></div></div></div>
-  <div class="now" id="now">🍿 Watch carefully</div>
+  <div class="player-card" id="playerCard"><div class="ratio"><div id="yt"></div></div></div>
+  <div class="now" id="now">🍿 Meme 1</div>
   <div class="hint" id="hint">Tap the video if it doesn't start ▶</div>
   <div class="err" id="err">
     <div id="errText"></div>
@@ -118,51 +167,78 @@
 <script>
 /* =========================================================
    EDIT HERE
-   meme:    video = YouTube link, start / end = seconds
-   pic:     an emoji, or an image link like "photo1.jpg"
-   dodge:   how many times the button runs away first
+   meme:   video = YouTube link (normal or shorts), start / end = seconds
+   bg:     page background colour
+   pic:    an emoji, or an image link like "photo1.jpg"
+   dodge:  how many times the button runs away first
+   wave:   bouncy letters in the title
    ========================================================= */
 const FLOW = [
   {
-    type: "meme",
-    pic: "👋",
-    title: "Hey Janhvi!",
-    sub: "Someone made you a very serious website. No jokes allowed.",
-    button: "Click here",
+    type: "meme", bg: "#ffd9c7",
+    chip: "a very serious website", pic: "🪵",
+    title: "AAeeeeeee Lakdiiiiiiiii", wave: true,
+    sub: "Button dabao. Sawaal mat poochho.",
+    button: "Dabao 👉",
     video: "https://www.youtube.com/watch?v=rmi3VJyfB0Q", start: 81, end: 83
   },
   {
-    type: "meme",
-    pic: "🤨",
-    title: "Okay, that was not serious at all.",
+    type: "meme", bg: "#fff1b8",
+    chip: "still very serious", pic: "🤨",
+    title: "Arre ruko, abhi toh shuru hua hai",
     sub: "This next one is very professional. Trust me.",
-    button: "Press this, I dare you",
-    dodge: 3,
+    button: "Press this, I dare you", dodge: 3,
     video: "https://www.youtube.com/watch?v=aSTHfn-1_tQ", start: 154, end: 158
   },
   {
-    type: "ask",
-    pic: "🧐",
-    title: "Do you want to see the last page?",
-    sub: "Warning: it gets emotional. Keep tissues ready.",
-    yes: "Yes",
-    noLines: ["No", "Are you sure?", "Really??", "Think again", "Last chance", "😤"]
+    type: "meme", bg: "#d8f0dc",
+    chip: "halfway there", pic: "🤭",
+    title: "Thoda aur?",
+    sub: "Yeh wala dil se hai.",
+    button: "Chalo, play karo",
+    video: "https://www.youtube.com/shorts/b5nPEKqmemE", start: 9, end: 20
   },
   {
-    type: "loading",
-    pic: "⏳",
+    type: "meme", bg: "#ffd6e0",
+    chip: "final meme", pic: "🙈",
+    title: "Last meme. Pakka promise.",
+    sub: "Pinky promise 🤙",
+    button: "Okay fine",
+    video: "https://www.youtube.com/shorts/sbEPTD54IZM", start: 0, end: 10
+  },
+  {
+    type: "meme", bg: "#e6f5c9",
+    chip: "plot twist", pic: "😅",
+    title: "Jhooth bola tha. Ek aur.",
+    sub: "Gussa mat karo, yeh best wala hai.",
+    button: "Theek hai, chalao", dodge: 2,
+    video: "https://www.youtube.com/watch?v=a1q00LpJ7wY", start: 0
+  },
+  {
+    type: "ask", bg: "#ffe7c2",
+    chip: "important question", pic: "🧐",
+    title: "Last page dekhna hai?",
+    sub: "Warning: thoda emotional hai. Tissues ready rakho.",
+    yes: "Haan",
+    noLines: ["Nahi", "Are you sure?", "Pakka?", "Soch lo", "Last chance", "😤"]
+  },
+  {
+    type: "loading", bg: "#f3e6ff",
+    chip: "please wait", pic: "⏳",
     title: "Loading your surprise",
     stuck: ["almost there...", "okay this is awkward", "the hamsters are tired", "fine, here you go"]
   },
   {
-    type: "final",
-    pic: "💛",
+    type: "final", bg: "#ffd9c7",
+    chip: "the end", pic: "💛",
     title: "Thank you for visiting",
-    sub: "I miss you, Janhvi."
+    note: "Maza karo ladki",
+    music: "https://www.youtube.com/shorts/kALeYsIikNk"
   }
 ];
 
 const TAUNTS = ["nope 😜", "too slow!", "almost!", "okay okay, you win"];
+const DOODLES = ["😂", "🤣", "🪵", "✨", "💛", "🍿", "😜", "🎉", "🫶"];
 /* ========================================================= */
 
 const pagesEl = document.getElementById('pages');
@@ -172,6 +248,7 @@ const hint = document.getElementById('hint');
 let current = 0, frame = null, started = false, playing = false;
 let hintTimer = null, safetyTimer = null, waitTimer = null, loadTimers = [];
 const resetters = [];
+const memeTotal = FLOW.filter(s => s.type === 'meme').length;
 
 function ytId(u){
   if(!u) return null;
@@ -182,23 +259,54 @@ function ytId(u){
 function picHTML(p){
   return /\.(png|jpe?g|gif|webp)$|^https?:\/\//i.test(p) ? `<img src="${p}" alt="">` : p;
 }
+function waveHTML(t){
+  let k = 0;
+  return t.split(' ').map(word =>
+    `<span class="word">${[...word].map(c => `<span class="w" style="animation-delay:${(k++) * 0.06}s">${c}</span>`).join('')}</span>`
+  ).join(' ');
+}
 function runAway(btn){
-  const x = (Math.random() * 2 - 1) * Math.min(130, innerWidth * 0.3);
-  const y = (Math.random() * 2 - 1) * 110;
-  btn.style.transform = `translate(${x}px, ${y}px) rotate(${Math.random() * 16 - 8}deg)`;
+  const x = (Math.random() * 2 - 1) * Math.min(120, innerWidth * 0.28);
+  const y = (Math.random() * 2 - 1) * 100;
+  btn.style.translate = `${x}px ${y}px`;
+  btn.style.rotate = `${Math.random() * 18 - 9}deg`;
+}
+
+function doodles(){
+  const box = document.getElementById('doodles');
+  for(let k = 0; k < 16; k++){
+    const d = document.createElement('span');
+    d.className = 'doodle';
+    d.textContent = DOODLES[k % DOODLES.length];
+    d.style.left = Math.random() * 100 + 'vw';
+    d.style.top = (100 + Math.random() * 30) + 'vh';
+    d.style.fontSize = (22 + Math.random() * 26) + 'px';
+    d.style.animationDuration = (18 + Math.random() * 16) + 's';
+    d.style.animationDelay = (-Math.random() * 30) + 's';
+    box.appendChild(d);
+  }
 }
 
 function build(){
+  let memeNo = 0;
   FLOW.forEach((s, i) => {
+    if(s.type === 'meme') s.no = ++memeNo;
     const page = document.createElement('section');
     page.className = 'page';
-    let html = `<div class="pic">${picHTML(s.pic)}</div><h1>${s.title}</h1>`;
+    let html = `<div class="card"><div class="sticker">${picHTML(s.pic)}</div>`;
+    if(s.chip) html += `<div class="chip">${s.chip}</div>`;
+    html += s.wave ? `<h1 class="wave">${waveHTML(s.title)}</h1>` : `<h1>${s.title}</h1>`;
     if(s.sub) html += `<p class="sub">${s.sub}</p>`;
+    if(s.note) html += `<div class="note">${s.note}</div>`;
 
     if(s.type === 'meme') html += `<button class="btn go">${s.button}</button><div class="taunt"></div>`;
     if(s.type === 'ask') html += `<div class="row"><button class="btn yes">${s.yes}</button><button class="btn no">${s.noLines[0]}</button></div>`;
     if(s.type === 'loading') html += `<div class="bar"><div class="fill"></div></div><div class="pct">0%</div><p class="sub stuck"></p>`;
-    if(s.type === 'final') html += `<button class="again">watch again</button>`;
+    if(s.type === 'final'){
+      if(s.music) html += `<div class="mini"><div class="mini-box"></div><div class="mini-label">🎵 now playing</div></div>`;
+      html += `<button class="again">watch again</button>`;
+    }
+    html += `</div>`;
     page.innerHTML = html;
     pagesEl.appendChild(page);
 
@@ -210,7 +318,8 @@ function build(){
       const btn = page.querySelector('.go');
       const taunt = page.querySelector('.taunt');
       let left = s.dodge || 0, t = 0;
-      resetters.push(() => { left = s.dodge || 0; t = 0; btn.style.transform = ''; taunt.textContent = ''; });
+      const home = () => { btn.style.translate = ''; btn.style.rotate = ''; };
+      resetters.push(() => { left = s.dodge || 0; t = 0; home(); taunt.textContent = ''; });
       btn.addEventListener('click', () => {
         if(left > 0){
           left--;
@@ -218,7 +327,7 @@ function build(){
           taunt.textContent = TAUNTS[Math.min(t++, TAUNTS.length - 1)];
           return;
         }
-        btn.style.transform = '';
+        home();
         taunt.textContent = '';
         play(i);
       });
@@ -238,7 +347,7 @@ function build(){
         n++;
         size += 7;
         yes.style.fontSize = size + 'px';
-        yes.style.padding = `${16 + n * 4}px ${36 + n * 8}px`;
+        yes.style.padding = `${15 + n * 4}px ${30 + n * 8}px`;
         no.style.fontSize = Math.max(11, 20 - n * 2) + 'px';
         no.style.animation = 'none'; void no.offsetWidth; no.style.animation = 'shake .3s';
         if(n >= s.noLines.length - 1){ no.style.display = 'none'; return; }
@@ -247,7 +356,7 @@ function build(){
     }
 
     if(s.type === 'final'){
-      page.querySelector('.again').onclick = () => { resetters.forEach(r => r()); show(0); };
+      page.querySelector('.again').onclick = () => { stopMusic(); resetters.forEach(r => r()); show(0); };
     }
   });
   show(0);
@@ -255,11 +364,28 @@ function build(){
 
 function show(i){
   current = i;
-  document.querySelectorAll('.page').forEach((p, k) => p.classList.toggle('active', k === i));
-  document.querySelectorAll('.dot').forEach((d, k) => d.classList.toggle('on', k === i));
   const s = FLOW[i];
+  document.documentElement.style.setProperty('--bg', s.bg || '#ffd9c7');
+  document.querySelectorAll('.page').forEach((p, k) => p.classList.toggle('active', k === i));
+  document.querySelectorAll('.dot').forEach((d, k) => {
+    d.classList.toggle('on', k === i);
+    d.classList.toggle('done', k < i);
+  });
   if(s.type === 'loading') fakeLoad(i);
-  if(s.type === 'final') hearts();
+  if(s.type === 'final'){ hearts(); startMusic(i); }
+}
+
+function startMusic(i){
+  const s = FLOW[i];
+  const id = ytId(s.music);
+  const box = document.querySelectorAll('.page')[i].querySelector('.mini-box');
+  if(!id || !box) return;
+  const params = new URLSearchParams({autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1, controls: 1, start: s.musicStart || 0});
+  if(s.musicEnd) params.set('end', s.musicEnd);
+  box.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?${params}" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" title="music"></iframe>`;
+}
+function stopMusic(){
+  document.querySelectorAll('.mini-box').forEach(b => b.innerHTML = '');
 }
 
 function fakeLoad(i){
@@ -283,6 +409,9 @@ function play(i){
   const id = ytId(s.video);
   if(!id){ setTimeout(() => show(i + 1), 400); return; }
 
+  const vertical = /shorts\//.test(s.video) || s.vertical;
+  document.getElementById('playerCard').classList.toggle('v', !!vertical);
+  document.getElementById('now').textContent = `🍿 Meme ${s.no} of ${memeTotal}`;
   stage.classList.add('show');
   hint.classList.remove('show');
   document.getElementById('err').classList.remove('show');
@@ -308,7 +437,7 @@ function play(i){
   box.appendChild(f);
   frame = f;
 
-  // ask YouTube to send us play / end events
+  // ask YouTube to send play / end events
   f.addEventListener('load', () => {
     let n = 0;
     clearInterval(waitTimer);
@@ -322,9 +451,8 @@ function play(i){
   hintTimer = setTimeout(() => { if(!started) hint.classList.add('show'); }, 3000);
 
   // backup: move on even if YouTube never reports the end
-  const len = en > st ? en - st : 30;
   clearTimeout(safetyTimer);
-  safetyTimer = setTimeout(finish, (len + 15) * 1000);
+  safetyTimer = setTimeout(() => { if(!started) finish(); }, ((en > st ? en - st : 45) + 15) * 1000);
 }
 
 window.addEventListener('message', e => {
@@ -334,14 +462,13 @@ window.addEventListener('message', e => {
   let state = null;
   if(d.event === 'onStateChange') state = d.info;
   if(d.event === 'infoDelivery' && d.info && typeof d.info.playerState === 'number') state = d.info.playerState;
-  if(d.event === 'onError') { showError(d.info); return; }
+  if(d.event === 'onError'){ showError(d.info); return; }
   if(state === 1 && !started){
     started = true;
     hint.classList.remove('show');
     const s = FLOW[current];
-    const len = (s.end && s.end > (s.start || 0)) ? s.end - (s.start || 0) : 30;
     clearTimeout(safetyTimer);
-    safetyTimer = setTimeout(finish, (len + 3) * 1000);
+    if(s.end && s.end > (s.start || 0)) safetyTimer = setTimeout(finish, (s.end - (s.start || 0) + 3) * 1000);
   }
   if(state === 0) setTimeout(finish, 600);
 });
@@ -376,18 +503,18 @@ function finish(){
 }
 
 function hearts(){
-  const set = ['💛', '🧡', '✨', '💖', '🌼'];
-  for(let k = 0; k < 30; k++){
+  const set = ['💛', '🧡', '✨', '💖', '🌼', '🫶'];
+  for(let k = 0; k < 34; k++){
     setTimeout(() => {
       const h = document.createElement('span');
       h.className = 'heart';
       h.textContent = set[Math.floor(Math.random() * set.length)];
       h.style.left = Math.random() * 100 + 'vw';
-      h.style.fontSize = (18 + Math.random() * 22) + 'px';
+      h.style.fontSize = (18 + Math.random() * 24) + 'px';
       h.style.animationDuration = (4 + Math.random() * 4) + 's';
       document.body.appendChild(h);
       setTimeout(() => h.remove(), 9000);
-    }, k * 170);
+    }, k * 160);
   }
 }
 
@@ -396,10 +523,11 @@ document.getElementById('skip').onclick = finish;
 if(location.protocol === 'file:'){
   const b = document.createElement('div');
   b.className = 'banner';
-  b.textContent = "Heads up: YouTube won't play videos when this page is opened as a file. Upload it to GitHub and open the Vercel link.";
+  b.textContent = "Heads up: YouTube won't play videos when this page is opened as a file. Open the Vercel link instead.";
   document.body.appendChild(b);
 }
 
+doodles();
 build();
 </script>
 </body>
