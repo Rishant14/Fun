@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>For Janhvi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff6ec;
+    --ink:#3b2a24;
+    --accent:#ff7a59;
+    --accent-dark:#d9573a;
+    --green:#5bb784;
+    --green-dark:#3f9467;
+    --sun:#ffc857;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Fredoka',system-ui,-apple-system,sans-serif;
+    background:
+      radial-gradient(circle at 15% 20%, #ffe9d6 0, transparent 40%),
+      radial-gradient(circle at 85% 80%, #fff0c7 0, transparent 45%),
+      var(--bg);
+    color:var(--ink);
+    overflow:hidden;
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  .dots{position:fixed;top:22px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:5}
+  .dot{width:9px;height:9px;border-radius:50%;background:#efd6c6;transition:all .35s}
+  .dot.on{background:var(--accent);width:24px;border-radius:9px}
+
+  .page{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:32px 24px;gap:18px;
+    opacity:0;pointer-events:none;
+    transform:translateY(28px) scale(.97);
+    transition:opacity .5s ease, transform .5s ease;
+  }
+  .page.active{opacity:1;pointer-events:auto;transform:none}
+  .pic{font-size:96px;line-height:1;animation:wobble 2.6s ease-in-out infinite;user-select:none}
+  .pic img{width:190px;height:190px;object-fit:cover;border-radius:28px;border:6px solid #fff;box-shadow:0 10px 30px rgba(59,42,36,.15)}
+  h1{font-size:clamp(26px,7vw,44px);font-weight:700;line-height:1.12;max-width:620px}
+  .sub{font-size:clamp(16px,4.3vw,20px);opacity:.72;max-width:440px;line-height:1.4}
+
+  .btn{
+    font:inherit;font-size:20px;font-weight:600;color:#fff;border:none;border-radius:999px;
+    padding:16px 36px;cursor:pointer;
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .1s, font-size .2s, padding .2s;
+  }
+  .go{background:var(--accent);box-shadow:0 6px 0 var(--accent-dark);margin-top:8px;animation:pulse 1.9s ease-in-out infinite}
+  .go:active{box-shadow:0 2px 0 var(--accent-dark)}
+  .yes{background:var(--green);box-shadow:0 6px 0 var(--green-dark)}
+  .no{background:#c9b3a6;box-shadow:0 6px 0 #a8917f}
+  .row{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:8px;min-height:90px}
+  .taunt{height:22px;font-size:15px;opacity:.6}
+
+  .bar{width:min(340px,80vw);height:18px;background:#f3dccd;border-radius:9px;overflow:hidden}
+  .fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--sun));border-radius:9px;transition:width .35s ease}
+  .pct{font-size:26px;font-weight:600}
+
+  .again{font:inherit;font-size:15px;background:none;border:none;color:var(--ink);opacity:.5;text-decoration:underline;cursor:pointer;margin-top:10px}
+
+  /* video overlay */
+  .stage{
+    position:fixed;inset:0;z-index:10;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    background:rgba(255,246,236,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    opacity:0;pointer-events:none;transition:opacity .35s;
+    padding:20px;text-align:center;
+  }
+  .stage.show{opacity:1;pointer-events:auto}
+  .player-card{width:min(620px,94vw);background:#fff;padding:10px;border-radius:22px;box-shadow:0 14px 40px rgba(59,42,36,.18)}
+  .ratio{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+  #yt{position:absolute;inset:0}
+  #yt iframe{width:100%;height:100%;border:0;display:block}
+  .now{font-size:18px;font-weight:500}
+  .hint{font-size:15px;opacity:0;transition:opacity .3s;color:var(--accent-dark)}
+  .hint.show{opacity:1}
+  .skip{font:inherit;font-size:14px;background:none;border:none;opacity:.45;text-decoration:underline;cursor:pointer;color:var(--ink)}
+
+  .err{display:none;flex-direction:column;align-items:center;gap:10px;font-size:16px;max-width:460px}
+  .err.show{display:flex}
+  .err a{color:var(--accent-dark);font-weight:600}
+  .banner{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;background:#fff;border:2px solid var(--accent);border-radius:14px;padding:12px 16px;font-size:15px;text-align:center;box-shadow:0 8px 24px rgba(59,42,36,.15)}
+
+  .heart{position:fixed;bottom:-40px;font-size:26px;pointer-events:none;animation:floatUp linear forwards;z-index:1}
+
+  @keyframes wobble{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) scale(1.05)}}
+  @keyframes pulse{0%,100%{scale:1}50%{scale:1.06}}
+  @keyframes floatUp{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style>
+</head>
+<body>
+
+<div class="dots" id="dots"></div>
+<main id="pages"></main>
+
+<div class="stage" id="stage">
+  <div class="player-card"><div class="ratio"><div id="yt"></div></div></div>
+  <div class="now" id="now">🍿 Watch carefully</div>
+  <div class="hint" id="hint">Tap the video if it doesn't start ▶</div>
+  <div class="err" id="err">
+    <div id="errText"></div>
+    <a id="errLink" href="#" target="_blank" rel="noopener">Watch it on YouTube</a>
+    <button class="btn go" id="errNext">Next</button>
+  </div>
+  <button class="skip" id="skip">skip</button>
+</div>
+
+<script>
+/* =========================================================
+   EDIT HERE
+   meme:    video = YouTube link, start / end = seconds
+   pic:     an emoji, or an image link like "photo1.jpg"
+   dodge:   how many times the button runs away first
+   ========================================================= */
+const FLOW = [
+  {
+    type: "meme",
+    pic: "👋",
+    title: "Hey Janhvi!",
+    sub: "Someone made you a very serious website. No jokes allowed.",
+    button: "Click here",
+    video: "https://www.youtube.com/watch?v=rmi3VJyfB0Q", start: 81, end: 83
+  },
+  {
+    type: "meme",
+    pic: "🤨",
+    title: "Okay, that was not serious at all.",
+    sub: "This next one is very professional. Trust me.",
+    button: "Press this, I dare you",
+    dodge: 3,
+    video: "https://www.youtube.com/watch?v=aSTHfn-1_tQ", start: 154, end: 158
+  },
+  {
+    type: "ask",
+    pic: "🧐",
+    title: "Do you want to see the last page?",
+    sub: "Warning: it gets emotional. Keep tissues ready.",
+    yes: "Yes",
+    noLines: ["No", "Are you sure?", "Really??", "Think again", "Last chance", "😤"]
+  },
+  {
+    type: "loading",
+    pic: "⏳",
+    title: "Loading your surprise",
+    stuck: ["almost there...", "okay this is awkward", "the hamsters are tired", "fine, here you go"]
+  },
+  {
+    type: "final",
+    pic: "💛",
+    title: "Thank you for visiting",
+    sub: "I miss you, Janhvi."
+  }
+];
+
+const TAUNTS = ["nope 😜", "too slow!", "almost!", "okay okay, you win"];
+/* ========================================================= */
+
+const pagesEl = document.getElementById('pages');
+const dotsEl = document.getElementById('dots');
+const stage = document.getElementById('stage');
+const hint = document.getElementById('hint');
+let current = 0, frame = null, started = false, playing = false;
+let hintTimer = null, safetyTimer = null, waitTimer = null, loadTimers = [];
+const resetters = [];
+
+function ytId(u){
+  if(!u) return null;
+  const m = String(u).match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/);
+  if(m) return m[1];
+  return /^[A-Za-z0-9_-]{11}$/.test(u) ? u : null;
+}
+function picHTML(p){
+  return /\.(png|jpe?g|gif|webp)$|^https?:\/\//i.test(p) ? `<img src="${p}" alt="">` : p;
+}
+function runAway(btn){
+  const x = (Math.random() * 2 - 1) * Math.min(130, innerWidth * 0.3);
+  const y = (Math.random() * 2 - 1) * 110;
+  btn.style.transform = `translate(${x}px, ${y}px) rotate(${Math.random() * 16 - 8}deg)`;
+}
+
+function build(){
+  FLOW.forEach((s, i) => {
+    const page = document.createElement('section');
+    page.className = 'page';
+    let html = `<div class="pic">${picHTML(s.pic)}</div><h1>${s.title}</h1>`;
+    if(s.sub) html += `<p class="sub">${s.sub}</p>`;
+
+    if(s.type === 'meme') html += `<button class="btn go">${s.button}</button><div class="taunt"></div>`;
+    if(s.type === 'ask') html += `<div class="row"><button class="btn yes">${s.yes}</button><button class="btn no">${s.noLines[0]}</button></div>`;
+    if(s.type === 'loading') html += `<div class="bar"><div class="fill"></div></div><div class="pct">0%</div><p class="sub stuck"></p>`;
+    if(s.type === 'final') html += `<button class="again">watch again</button>`;
+    page.innerHTML = html;
+    pagesEl.appendChild(page);
+
+    const dot = document.createElement('span');
+    dot.className = 'dot';
+    dotsEl.appendChild(dot);
+
+    if(s.type === 'meme'){
+      const btn = page.querySelector('.go');
+      const taunt = page.querySelector('.taunt');
+      let left = s.dodge || 0, t = 0;
+      resetters.push(() => { left = s.dodge || 0; t = 0; btn.style.transform = ''; taunt.textContent = ''; });
+      btn.addEventListener('click', () => {
+        if(left > 0){
+          left--;
+          runAway(btn);
+          taunt.textContent = TAUNTS[Math.min(t++, TAUNTS.length - 1)];
+          return;
+        }
+        btn.style.transform = '';
+        taunt.textContent = '';
+        play(i);
+      });
+    }
+
+    if(s.type === 'ask'){
+      const yes = page.querySelector('.yes');
+      const no = page.querySelector('.no');
+      let n = 0, size = 20;
+      resetters.push(() => {
+        n = 0; size = 20;
+        yes.style.fontSize = ''; yes.style.padding = '';
+        no.textContent = s.noLines[0]; no.style.display = ''; no.style.fontSize = ''; no.style.animation = '';
+      });
+      yes.onclick = () => show(i + 1);
+      no.onclick = () => {
+        n++;
+        size += 7;
+        yes.style.fontSize = size + 'px';
+        yes.style.padding = `${16 + n * 4}px ${36 + n * 8}px`;
+        no.style.fontSize = Math.max(11, 20 - n * 2) + 'px';
+        no.style.animation = 'none'; void no.offsetWidth; no.style.animation = 'shake .3s';
+        if(n >= s.noLines.length - 1){ no.style.display = 'none'; return; }
+        no.textContent = s.noLines[n];
+      };
+    }
+
+    if(s.type === 'final'){
+      page.querySelector('.again').onclick = () => { resetters.forEach(r => r()); show(0); };
+    }
+  });
+  show(0);
+}
+
+function show(i){
+  current = i;
+  document.querySelectorAll('.page').forEach((p, k) => p.classList.toggle('active', k === i));
+  document.querySelectorAll('.dot').forEach((d, k) => d.classList.toggle('on', k === i));
+  const s = FLOW[i];
+  if(s.type === 'loading') fakeLoad(i);
+  if(s.type === 'final') hearts();
+}
+
+function fakeLoad(i){
+  const page = document.querySelectorAll('.page')[i];
+  const fill = page.querySelector('.fill');
+  const pct = page.querySelector('.pct');
+  const stuck = page.querySelector('.stuck');
+  const lines = FLOW[i].stuck;
+  loadTimers.forEach(clearTimeout); loadTimers = [];
+  fill.style.width = '0%'; pct.textContent = '0%'; stuck.textContent = '';
+  const steps = [[12, 300], [37, 700], [64, 1100], [88, 1500], [99, 1900]];
+  steps.forEach(([v, t]) => loadTimers.push(setTimeout(() => { fill.style.width = v + '%'; pct.textContent = v + '%'; }, t)));
+  lines.forEach((line, k) => loadTimers.push(setTimeout(() => { stuck.textContent = line; }, 2600 + k * 1300)));
+  const doneAt = 2600 + lines.length * 1300;
+  loadTimers.push(setTimeout(() => { fill.style.width = '100%'; pct.textContent = '100%'; }, doneAt - 500));
+  loadTimers.push(setTimeout(() => show(i + 1), doneAt + 300));
+}
+
+function play(i){
+  const s = FLOW[i];
+  const id = ytId(s.video);
+  if(!id){ setTimeout(() => show(i + 1), 400); return; }
+
+  stage.classList.add('show');
+  hint.classList.remove('show');
+  document.getElementById('err').classList.remove('show');
+  playing = true;
+  started = false;
+
+  const st = Math.floor(s.start || 0);
+  const en = s.end ? Math.ceil(s.end) : 0;
+  const params = new URLSearchParams({
+    autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1, controls: 1,
+    enablejsapi: 1, start: st, origin: location.origin
+  });
+  if(en > st) params.set('end', en);
+
+  const box = document.getElementById('yt');
+  box.innerHTML = '';
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube.com/embed/${id}?${params}`;
+  f.allow = 'autoplay; encrypted-media; picture-in-picture';
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  f.allowFullscreen = true;
+  f.title = 'meme';
+  box.appendChild(f);
+  frame = f;
+
+  // ask YouTube to send us play / end events
+  f.addEventListener('load', () => {
+    let n = 0;
+    clearInterval(waitTimer);
+    waitTimer = setInterval(() => {
+      try{ f.contentWindow.postMessage(JSON.stringify({event: 'listening', id: 1, channel: 'widget'}), '*'); }catch(e){}
+      if(++n > 20) clearInterval(waitTimer);
+    }, 250);
+  });
+
+  clearTimeout(hintTimer);
+  hintTimer = setTimeout(() => { if(!started) hint.classList.add('show'); }, 3000);
+
+  // backup: move on even if YouTube never reports the end
+  const len = en > st ? en - st : 30;
+  clearTimeout(safetyTimer);
+  safetyTimer = setTimeout(finish, (len + 15) * 1000);
+}
+
+window.addEventListener('message', e => {
+  if(!playing || !frame || e.source !== frame.contentWindow) return;
+  let d; try{ d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; }catch(err){ return; }
+  if(!d) return;
+  let state = null;
+  if(d.event === 'onStateChange') state = d.info;
+  if(d.event === 'infoDelivery' && d.info && typeof d.info.playerState === 'number') state = d.info.playerState;
+  if(d.event === 'onError') { showError(d.info); return; }
+  if(state === 1 && !started){
+    started = true;
+    hint.classList.remove('show');
+    const s = FLOW[current];
+    const len = (s.end && s.end > (s.start || 0)) ? s.end - (s.start || 0) : 30;
+    clearTimeout(safetyTimer);
+    safetyTimer = setTimeout(finish, (len + 3) * 1000);
+  }
+  if(state === 0) setTimeout(finish, 600);
+});
+
+function showError(code){
+  clearTimeout(hintTimer); clearTimeout(safetyTimer);
+  hint.classList.remove('show');
+  const s = FLOW[current];
+  const msgs = {
+    101: "The owner of this video doesn't allow it to play on other websites.",
+    150: "The owner of this video doesn't allow it to play on other websites.",
+    153: "YouTube blocked this because the page was opened as a file. Open it from the Vercel link instead.",
+    100: "This video was removed or made private.",
+    5:   "This browser couldn't play the video.",
+    2:   "Something is wrong with the video link."
+  };
+  document.getElementById('errText').textContent = (msgs[code] || "The video couldn't play.") + (typeof code === 'number' ? ` (code ${code})` : '');
+  const id = ytId(s && s.video);
+  document.getElementById('errLink').href = id ? `https://www.youtube.com/watch?v=${id}&t=${s.start || 0}s` : '#';
+  document.getElementById('err').classList.add('show');
+}
+document.getElementById('errNext').onclick = finish;
+
+function finish(){
+  if(!playing) return;
+  playing = false;
+  clearTimeout(hintTimer); clearTimeout(safetyTimer); clearInterval(waitTimer);
+  document.getElementById('yt').innerHTML = '';
+  frame = null;
+  stage.classList.remove('show');
+  setTimeout(() => show(current + 1), 350);
+}
+
+function hearts(){
+  const set = ['💛', '🧡', '✨', '💖', '🌼'];
+  for(let k = 0; k < 30; k++){
+    setTimeout(() => {
+      const h = document.createElement('span');
+      h.className = 'heart';
+      h.textContent = set[Math.floor(Math.random() * set.length)];
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.fontSize = (18 + Math.random() * 22) + 'px';
+      h.style.animationDuration = (4 + Math.random() * 4) + 's';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 9000);
+    }, k * 170);
+  }
+}
+
+document.getElementById('skip').onclick = finish;
+
+if(location.protocol === 'file:'){
+  const b = document.createElement('div');
+  b.className = 'banner';
+  b.textContent = "Heads up: YouTube won't play videos when this page is opened as a file. Upload it to GitHub and open the Vercel link.";
+  document.body.appendChild(b);
+}
+
+build();
+</script>
+</body>
+</html>
