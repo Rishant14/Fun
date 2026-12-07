@@ -154,7 +154,6 @@
 
 <div class="stage" id="stage">
   <div class="player-card" id="playerCard"><div class="ratio"><div id="yt"></div></div></div>
-  <div class="now" id="now">🍿 Meme 1</div>
   <div class="hint" id="hint">Tap the video if it doesn't start ▶</div>
   <div class="err" id="err">
     <div id="errText"></div>
@@ -196,7 +195,7 @@ const FLOW = [
     title: "Thoda aur?",
     sub: "Yeh wala dil se hai.",
     button: "Chalo, play karo",
-    video: "https://www.youtube.com/shorts/b5nPEKqmemE", start: 9, end: 20
+    video: "https://www.youtube.com/shorts/9w_IiJChg_Y", start: 10, end: 22
   },
   {
     type: "meme", bg: "#ffd6e0",
@@ -232,7 +231,7 @@ const FLOW = [
     type: "final", bg: "#ffd9c7",
     chip: "the end", pic: "💛",
     title: "Thank you for visiting",
-    note: "Maza karo ladki",
+    note: "Maza karo lakdi, pade raho jhaad me",
     music: "https://www.youtube.com/shorts/kALeYsIikNk"
   }
 ];
@@ -411,7 +410,6 @@ function play(i){
 
   const vertical = /shorts\//.test(s.video) || s.vertical;
   document.getElementById('playerCard').classList.toggle('v', !!vertical);
-  document.getElementById('now').textContent = `🍿 Meme ${s.no} of ${memeTotal}`;
   stage.classList.add('show');
   hint.classList.remove('show');
   document.getElementById('err').classList.remove('show');
